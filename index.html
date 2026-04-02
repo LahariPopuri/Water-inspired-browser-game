@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Water Drop Rescue</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated background bubbles -->
+  <div class="bg-bubbles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span>
+  </div>
+
+  <!-- ═══════════════ START SCREEN ═══════════════ -->
+  <div id="screen-start" class="screen active">
+    <div class="card start-card">
+      <div class="logo-icon">💧</div>
+      <h1 class="game-title">Water Drop<br><span>Rescue</span></h1>
+      <p class="subtitle">Inspired by <strong>charity: water</strong></p>
+
+      <div class="instructions">
+        <h2>How to Play</h2>
+        <ul>
+          <li><span class="drop-icon clean"></span> <strong>Blue drops</strong> = +10 points — catch them!</li>
+          <li><span class="drop-icon polluted"></span> <strong>Black drops</strong> = lose a life — dodge them!</li>
+          <li>🪣 Move your <strong>bucket</strong> with the mouse (or touch)</li>
+          <li>⏱ Timer depends on <strong>difficulty</strong></li>
+          <li>❤️ You start with <strong>3 lives</strong> — don't waste them!</li>
+        </ul>
+      </div>
+
+      <!-- ── DIFFICULTY SELECTOR ── -->
+      <div class="difficulty-section">
+        <h2 class="diff-label">Select Difficulty</h2>
+        <div class="diff-buttons">
+          <button class="diff-btn" data-diff="easy">
+            <span class="diff-name">Easy</span>
+            <span class="diff-desc">45s · Slow drops</span>
+          </button>
+          <button class="diff-btn active" data-diff="normal">
+            <span class="diff-name">Normal</span>
+            <span class="diff-desc">30s · Standard</span>
+          </button>
+          <button class="diff-btn" data-diff="hard">
+            <span class="diff-name">Hard</span>
+            <span class="diff-desc">20s · Fast & more polluted</span>
+          </button>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn btn-primary">
+        <span>Start Game</span>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ GAME SCREEN ═══════════════ -->
+  <div id="screen-game" class="screen">
+    <div class="hud">
+      <div class="hud-item">
+        <span class="hud-label">Score</span>
+        <span id="score" class="hud-value">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Time</span>
+        <span id="timer" class="hud-value">30</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Lives</span>
+        <span id="lives" class="hud-value hearts">❤️❤️❤️</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Mode</span>
+        <span id="hud-diff" class="hud-value diff-badge">Normal</span>
+      </div>
+    </div>
+
+    <div id="game-area">
+      <div id="bucket">🪣</div>
+    </div>
+
+    <!-- Milestone overlay (hidden by default) -->
+    <div id="milestone-overlay" class="milestone-overlay hidden">
+      <div class="milestone-content">
+        <span id="milestone-icon">🎉</span>
+        <p id="milestone-text">Milestone!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ END SCREEN ═══════════════ -->
+  <div id="screen-end" class="screen">
+    <div class="card end-card">
+      <div class="result-icon" id="result-icon">💧</div>
+      <h2 class="result-title" id="result-title">Game Over</h2>
+      <p class="result-sub">You rescued:</p>
+      <div class="final-score-wrap">
+        <span id="final-score">0</span>
+        <span class="pts-label">pts</span>
+      </div>
+      <p class="result-msg" id="result-msg">Every drop counts!</p>
+
+      <!-- Milestones reached -->
+      <div id="milestones-reached" class="milestones-reached"></div>
+
+      <button id="btn-again" class="btn btn-primary">
+        <span>Play Again</span>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4C7.58 4 4 7.58 4 12s3.58 8 8 8 8-3.58 8-8h-2c0 3.31-2.69 6-6 6s-6-2.69-6-6 2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="cw-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-drop">💧</span>
+        <span class="footer-name">charity: water</span>
+      </div>
+      <p class="footer-mission">
+        100% of donations fund clean water projects for people in need.
+      </p>
+      <div class="footer-links">
+        <a href="https://www.charitywater.org/" target="_blank" rel="noopener" class="footer-link">
+          Visit charity: water ↗
+        </a>
+        <a href="https://www.charitywater.org/donate" target="_blank" rel="noopener" class="footer-link footer-link-donate">
+          💧 Donate Now
+        </a>
+      </div>
+      <p class="footer-tagline">
+        783 million people lack access to clean water. Every drop you save here tells their story.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
